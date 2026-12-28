@@ -20,6 +20,8 @@ The sheet lies flat with its underside at Z = 0. The origin is in the middle. Ma
 
 ## Settings
 
+![Plates with a slot, a keyhole and nail holes](images/slots.jpg)
+
 | Setting | What it does |
 |---|---|
 | Length, Width, Thickness | The size |
@@ -33,6 +35,8 @@ The sheet lies flat with its underside at Z = 0. The origin is in the middle. Ma
 | Other half | Keeps the strips the first half leaves out, so two sheets slot together |
 | Keyhole | Cuts a keyhole, with its slot pointing towards End 1 |
 | Keyhole position, width and height, Slot width | Its place along the sheet, and its size |
+| Opening | Cuts a slot with rounded corners, for a hasp or latch |
+| Opening position, length and width | Its place along the sheet, and its size |
 | Flap, Fold, Holes per flap | For models that bend the sheet. Leave at 0 for a flat one |
 | Seed | A different one for each number |
 | Unevenness, Hammer marks, Edge wear | From machine-made to hand-forged |
@@ -110,5 +114,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** adds a slot, called Opening. Existing sheets look the same
 - **1.1.0:** adds keyholes, and Oval and Shield ends
 - **1.0.0:** first version

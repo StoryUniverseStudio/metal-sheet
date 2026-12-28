@@ -22,6 +22,7 @@ def build():
     # used by models that bend a sheet, and hidden from people
     for n,tip in(('Roll length','How much of End 1 will be curled, so its inside is left smooth'),('Shift','Moves the middle, when the two sides differ')): S(None,n,'Float',0.,-20,20,'DISTANCE',tip).hide_in_modifier=True
     p=I.new_panel('Keyhole'); S(p,'Keyhole','Bool',False,tip='Cuts a keyhole, with its slot pointing towards End 1. Not shown at Background'); S(p,'Keyhole position','Float',0.,-10,10,'DISTANCE','From the middle of the sheet to the middle of the round part, towards End 2'); S(p,'Keyhole width','Float',.011,.002,.2,'DISTANCE','Of the round part'); S(p,'Keyhole height','Float',.026,.003,.5,'DISTANCE','Top to bottom'); S(p,'Slot width','Float',.005,.001,.1,'DISTANCE')
+    p=I.new_panel('Opening'); S(p,'Opening','Bool',False,tip='Cuts a slot along the sheet, for a hasp or a latch. Not shown at Background'); S(p,'Opening position','Float',0.,-10,10,'DISTANCE','From the middle of the sheet to the middle of the slot, towards End 2'); S(p,'Opening length','Float',.0245,.003,5,'DISTANCE'); S(p,'Opening width','Float',.0065,.002,1,'DISTANCE')
     X=0
     def N(t,**k):
         nonlocal X
@@ -63,7 +64,7 @@ def build():
     a,b=sd; Lt=add(a['U'],b['U'])
     # tabs: v is 0 where the roll starts, or part-way down a plain tab. The notches between tabs reach v = cut
     Kn=mx(gi['Tabs'],1.); cw_=div(W,Kn); room=mn(.0005,mul(cw_,.06)); rolled=mul(ro,gt(gi['Roll length'],1e-6)); roll=sw(rolled,mul(gi['Tab length'],.7),gi['Roll length']); cut=mx(sub(gi['Tab length'],roll),1e-5); half=sub(a['U'],roll); start=gi['Other half']; end=add(half,b['U'])
-    ke=pick(lvl,3.,1.,0.); fine=mul(gi['Keyhole'],mid); nrow=mx(m('ROUND',div(Lt,pick(lvl,.0009,sw(fine,.0032,.0018),1.))),1.); ncol=mx(m('ROUND',div(W,pick(lvl,.0009,sw(fine,.0040,.0018),10.))),1.)
+    ke=pick(lvl,3.,1.,0.); fine=mul(mx(gi['Keyhole'],gi['Opening']),mid); nrow=mx(m('ROUND',div(Lt,pick(lvl,.0009,sw(fine,.0032,.0018),1.))),1.); ncol=mx(m('ROUND',div(W,pick(lvl,.0009,sw(fine,.0040,.0018),10.))),1.)
     nr=pick(lvl,add(nrow,6.),add(nrow,2.),13.); nc=pick(lvl,add(ncol,6.),add(ncol,2.),1.)
     kr=pick(lvl,3.,1.,1.); body_=sub(end,cut); step=pick(lvl,.0009,.0032,1.)
     secs=[(kr,mul(roll,-1.),sub(r,roll)),(mx(m('ROUND',div(roll,step)),pick(lvl,24.,8.,1.)),sub(r,roll),0.),(pick(lvl,4.,1.,1.),0.,cut),(kr,cut,add(cut,r)),(mx(m('ROUND',div(body_,step)),2.),add(cut,r),sub(end,r)),(kr,sub(end,r),end)]
@@ -101,6 +102,9 @@ def build():
     kc_=m('SQRT',add(mul(ex_,ex_),mul(y,y),1e-12)); qa=sub(ab(sx_),sub(kh,kq)); qb=sub(ab(y),sub(kw,kq)); oa,ob=mx(qa,0.),mx(qb,0.); ol=m('SQRT',add(mul(oa,oa),mul(ob,ob),1e-14)); out_=gt(ol,1e-6); side=gt(qa,qb)
     kb=sub(add(mul(out_,ol),mn(mx(qa,qb),0.)),kq); gx=mul(sw(out_,side,div(oa,ol)),m('SIGN',sx_)); gy=mul(sw(out_,sub(1.,side),div(ob,ol)),m('SIGN',y)); circ=less(sub(kc_,kR),kb)
     kd=sw(circ,kb,sub(kc_,kR)); kx=sw(circ,gx,div(ex_,kc_)); ky=sw(circ,gy,div(y,kc_)); kv=mx(add(hr,kd),1e-5); key=mul(gi['Keyhole'],mid,less(kv,hd)); hd=sw(key,hd,kv); dv=sw(key,dv,mul(kx,kv)); dy=sw(key,dy,mul(ky,kv))
+    # the opening is a rounded slot, handled the same way
+    oq=mul(gi['Opening width'],.18); os_=sub(s,add(gi['Opening position'],mul(sub(b['U'],a['U']),.5))); qa=sub(ab(os_),sub(mul(gi['Opening length'],.5),oq)); qb=sub(ab(y),sub(mul(gi['Opening width'],.5),oq)); oa,ob=mx(qa,0.),mx(qb,0.); ol=m('SQRT',add(mul(oa,oa),mul(ob,ob),1e-14)); out_=gt(ol,1e-6); side=gt(qa,qb)
+    ko=mx(add(hr,sub(add(mul(out_,ol),mn(mx(qa,qb),0.)),oq)),1e-5); slot=mul(gi['Opening'],mid,less(ko,hd)); hd=sw(slot,hd,ko); dv=sw(slot,dv,mul(sw(out_,side,div(oa,ol)),m('SIGN',os_),ko)); dy=sw(slot,dy,mul(sw(out_,sub(1.,side),div(ob,ol)),m('SIGN',y),ko)); key=mx(key,slot)
     set0=N('GeometryNodeSetPosition'); L(gr.outputs[0],set0.inputs['Geometry']); L(xyz(s,y,0.),set0.inputs['Position'])
     cap=N('GeometryNodeCaptureAttribute',domain='POINT'); names=('s','y','hw','rl','hd','dv','dy','j','key'); [cap.capture_items.new('FLOAT',q) for q in names]; L(gr.outputs[0],cap.inputs[0]); [L(q,cap.inputs[k]) for k,q in zip(names,(s,y,hw,rl,hd,dv,dy,j,key))]; L(cap.outputs[0],set0.inputs['Geometry']); C=cap.outputs
     fc=N('GeometryNodeCaptureAttribute',domain='FACE'); [fc.capture_items.new('FLOAT',q) for q in('cell','v')]; L(set0.outputs[0],fc.inputs[0]); L(m('FLOOR',div(C['j'],cell)),fc.inputs['cell']); L(add(C['s'],half),fc.inputs['v']); mine=lambda q:eq(m('MODULO',q,2.),start)
