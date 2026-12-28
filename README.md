@@ -86,7 +86,7 @@ The scripts that make these files are in `source`. From this folder, run:
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
 ```
 
-Notes for AI agents are in [AGENTS.md](AGENTS.md).
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -114,6 +114,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.1:** adds asset.json, which lists the version and what this needs
 - **1.2.0:** adds a slot, called Opening. Existing sheets look the same
 - **1.1.0:** adds keyholes, and Oval and Shield ends
 - **1.0.0:** first version
