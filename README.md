@@ -24,19 +24,23 @@ The sheet lies flat with its underside at Z = 0. The origin is in the middle. Ma
 |---|---|
 | Length, Width, Thickness | The size |
 | Edge radius | How rounded the edges are |
-| End 1, End 2 | Square, Rounded, Pointed or Leaf |
-| Tip length | The size of pointed and leaf ends |
+| End 1, End 2 | Square, Rounded, Pointed, Leaf, Oval or Shield. An oval uses the whole half of the sheet |
+| Tip length | The size of pointed, leaf and shield ends |
 | Taper | How much narrower it gets towards End 2 |
 | Holes, Hole rows | How many along the sheet, and how many side by side |
 | Hole size, Hole margin | Diameter, and the distance from an end to the first hole |
 | Tabs, Tab length | Cuts End 1 into strips and leaves out every second one |
 | Other half | Keeps the strips the first half leaves out, so two sheets slot together |
+| Keyhole | Cuts a keyhole, with its slot pointing towards End 1 |
+| Keyhole position, width and height, Slot width | Its place along the sheet, and its size |
 | Flap, Fold, Holes per flap | For models that bend the sheet. Leave at 0 for a flat one |
 | Seed | A different one for each number |
 | Unevenness, Hammer marks, Edge wear | From machine-made to hand-forged |
 | Pitting | Small rust pits. Hero only |
 | Metal | The material |
 | Detail | Hero, Standard or Background |
+
+![Square, shield and oval plates with keyholes](images/keyholes.jpg)
 
 Keep holes at least their own width away from the edge of the sheet. A hole that touches the outline can leave a small tear.
 
@@ -48,6 +52,7 @@ Keep holes at least their own width away from the edge of the sheet. A hole that
 | Plate 300 x 200 | 3 mm | 8 |
 | Rounded plate 150 x 70 | 2 mm | 2 |
 | Tapered plate 200 x 80 | 2 mm | 4 |
+| Keyhole plate 100 x 90 | 2 mm | 4, and a keyhole |
 | Blank sheet 600 x 300 | 2 mm | None |
 
 Names, sizes and origins match in every file, so you can swap one level for another.
@@ -105,4 +110,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** adds keyholes, and Oval and Shield ends
 - **1.0.0:** first version

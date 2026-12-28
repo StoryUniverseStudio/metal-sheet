@@ -45,6 +45,8 @@ for name, value in settings.items():
 - **To bend a sheet in your own node group,** nest this one and move its points. Set Flap to how much is past each bend and Fold to the length of the bend, so there are edges to bend at every detail level. Height above the inside face is Z.
 - **Two hidden inputs,** Roll length and Shift, are for models that curl or bend the sheet. They don't show in the modifier.
 - **Keep holes at least their own width from the outline.** One that touches it can tear the surface.
+- **The keyhole** goes through the same code as round holes. Its distance to the edge is worked out in `kd`, so another shape of hole only needs its own distance and direction.
+- **[Metal lock](https://github.com/StoryUniverseStudio/metal-lock) and [Metal key](https://github.com/StoryUniverseStudio/metal-key)** also use this sheet, so rebuild them after a change.
 - **Background has no holes,** and rust pits only show at Hero.
 
 ## Change it

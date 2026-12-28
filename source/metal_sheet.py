@@ -21,6 +21,7 @@ def build():
     menu=S(None,'Detail','Menu',tip='Hero for close-ups, Standard for a few metres away, Background for filling a scene')
     # used by models that bend a sheet, and hidden from people
     for n,tip in(('Roll length','How much of End 1 will be curled, so its inside is left smooth'),('Shift','Moves the middle, when the two sides differ')): S(None,n,'Float',0.,-20,20,'DISTANCE',tip).hide_in_modifier=True
+    p=I.new_panel('Keyhole'); S(p,'Keyhole','Bool',False,tip='Cuts a keyhole, with its slot pointing towards End 1. Not shown at Background'); S(p,'Keyhole position','Float',0.,-10,10,'DISTANCE','From the middle of the sheet to the middle of the round part, towards End 2'); S(p,'Keyhole width','Float',.011,.002,.2,'DISTANCE','Of the round part'); S(p,'Keyhole height','Float',.026,.003,.5,'DISTANCE','Top to bottom'); S(p,'Slot width','Float',.005,.001,.1,'DISTANCE')
     X=0
     def N(t,**k):
         nonlocal X
@@ -51,18 +52,18 @@ def build():
         L(gi[sock],n.inputs[0]); return n.outputs[0]
     def pick(idx,*v):
         n=N('GeometryNodeIndexSwitch',data_type='FLOAT'); [n.index_switch_items.new() for _ in v[2:]]; L(idx,n.inputs[0]); [put(q,n.inputs[i+1]) for i,q in enumerate(v)]; return n.outputs[0]
-    lvl=choose('Detail',('Hero','Standard','Background')); menu.default_value='Hero'; tips=[choose('End 1',('Square','Rounded','Pointed','Leaf')),choose('End 2',('Square','Rounded','Pointed','Leaf'))]; ro=gt(gi['Tabs'],.5); tips[0]=mul(tips[0],sub(1.,ro)); less=lambda a,b:m('LESS_THAN',a,b); eq=lambda a,b:m('COMPARE',a,b,.1)
+    lvl=choose('Detail',('Hero','Standard','Background')); menu.default_value='Hero'; tips=[choose('End 1',('Square','Rounded','Pointed','Leaf','Oval','Shield')),choose('End 2',('Square','Rounded','Pointed','Leaf','Oval','Shield'))]; ro=gt(gi['Tabs'],.5); tips[0]=mul(tips[0],sub(1.,ro)); less=lambda a,b:m('LESS_THAN',a,b); eq=lambda a,b:m('COMPARE',a,b,.1)
     for q in menus: q.default_value='Square'
     hero=pick(lvl,1.,0.,0.); mid=pick(lvl,1.,1.,0.); back=sub(1.,mid)
     W,T=gi['Width'],gi['Thickness']; r=mn(gi['Edge radius'],mn(mul(T,.45),mul(W,.2)))
     # s runs along the sheet from the middle section's centre. d0 is where a side's fold starts, be where it ends, and U the end of the sheet
     used=add(gi['Flap 1'],gi['Fold 1'],gi['Flap 2'],gi['Fold 2']); mid2=mul(sub(gi['Length'],used),.5); sd=[]
     for k in '12':
-        d0=add(mid2,mul(gi['Shift'],1. if k=='1' else -1.)); free=gi[f'Flap {k}']; be=add(d0,gi[f'Fold {k}']); U=add(be,free); tl=mn(gi['Tip length'],mul(sw(gt(add(free,gi[f'Fold {k}']),1e-7),d0,free),.9)); sd.append(dict(d0=d0,be=be,free=free,U=U,tl=tl))
+        d0=add(mid2,mul(gi['Shift'],1. if k=='1' else -1.)); free=gi[f'Flap {k}']; be=add(d0,gi[f'Fold {k}']); U=add(be,free); tl=mn(add(gi['Tip length'],mul(eq(tips[int(k)-1],4.),99.)),mul(sw(gt(add(free,gi[f'Fold {k}']),1e-7),d0,free),.9)); sd.append(dict(d0=d0,be=be,free=free,U=U,tl=tl))
     a,b=sd; Lt=add(a['U'],b['U'])
     # tabs: v is 0 where the roll starts, or part-way down a plain tab. The notches between tabs reach v = cut
     Kn=mx(gi['Tabs'],1.); cw_=div(W,Kn); room=mn(.0005,mul(cw_,.06)); rolled=mul(ro,gt(gi['Roll length'],1e-6)); roll=sw(rolled,mul(gi['Tab length'],.7),gi['Roll length']); cut=mx(sub(gi['Tab length'],roll),1e-5); half=sub(a['U'],roll); start=gi['Other half']; end=add(half,b['U'])
-    ke=pick(lvl,3.,1.,0.); nrow=mx(m('ROUND',div(Lt,pick(lvl,.0009,.0032,1.))),1.); ncol=mx(m('ROUND',div(W,pick(lvl,.0009,.0040,10.))),1.)
+    ke=pick(lvl,3.,1.,0.); fine=mul(gi['Keyhole'],mid); nrow=mx(m('ROUND',div(Lt,pick(lvl,.0009,sw(fine,.0032,.0018),1.))),1.); ncol=mx(m('ROUND',div(W,pick(lvl,.0009,sw(fine,.0040,.0018),10.))),1.)
     nr=pick(lvl,add(nrow,6.),add(nrow,2.),13.); nc=pick(lvl,add(ncol,6.),add(ncol,2.),1.)
     kr=pick(lvl,3.,1.,1.); body_=sub(end,cut); step=pick(lvl,.0009,.0032,1.)
     secs=[(kr,mul(roll,-1.),sub(r,roll)),(mx(m('ROUND',div(roll,step)),pick(lvl,24.,8.,1.)),sub(r,roll),0.),(pick(lvl,4.,1.,1.),0.,cut),(kr,cut,add(cut,r)),(mx(m('ROUND',div(body_,step)),2.),add(cut,r),sub(end,r)),(kr,sub(end,r),end)]
@@ -85,7 +86,7 @@ def build():
     # outline
     t=div(de,tl); qd=cl(div(de,mul(Wl,.5)),0.,1.); tip=sw(right,tips[0],tips[1]); H=math.pi/2
     leaf=mul(m('POWER',mx(m('SINE',mul(mn(div(t,.5),1.),H)),0.),.9),sub(1.,mul(gauss(div(sub(t,.79),.12)),.45)))
-    f=mx(pick(tip,1.,m('SQRT',mx(sub(1.,mul(sub(1.,qd),sub(1.,qd))),0.)),m('POWER',cl(t,0.,1.),.8),leaf),.06)
+    f=mx(pick(tip,1.,m('SQRT',mx(sub(1.,mul(sub(1.,qd),sub(1.,qd))),0.)),m('POWER',cl(t,0.,1.),.8),leaf,m('SQRT',mx(sub(1.,mul(sub(1.,cl(div(de,U),0.,1.)),sub(1.,cl(div(de,U),0.,1.)))),0.)),sub(1.,mul(sub(1.,cl(t,0.,1.)),sub(1.,cl(t,0.,1.))))),.06)
     hw=mul(Wl,.5,f,add(1.,mul(noise(28,0,1,5.),gi['Unevenness'],.05,mid,past))); rl=mn(r,mul(hw,.6))
     y=sw(back,sub(ring(j,ncol,mul(hw,2.),rl),hw),mul(py,2.,hw)); ci=mn(m('FLOOR',div(add(j,.001),cell)),sub(Kn,1.)); jj=sub(j,mul(ci,cell)); k1=mx(kc,1.); rc=mn(r,mul(cw_,.2))
     lay=add(mul(div(mn(jj,kc),k1),rc),mul(div(cl(sub(jj,kc),0.,mc),mc),sub(cw_,mul(rc,2.))),mul(div(mx(sub(sub(jj,kc),mc),0.),k1),rc)); y=sw(ro,y,mul(div(sub(add(mul(ci,cw_),lay),mul(W,.5)),mul(W,.5)),hw))
@@ -95,12 +96,17 @@ def build():
     lo=sw(mul(ro,sub(1.,arm)),lo,mn(add(sub(cut,half),mx(mul(gi['Hole size'],2.),.006)),hi))
     one=gt(1.5,n); ce=mul(add(lo,hi),.5); lo,hi=sw(one,lo,ce),sw(one,hi,ce); gap=mx(div(sub(hi,lo),mx(sub(n,1.),1.)),1e-6); v=sw(arm,s,u)
     c=add(lo,mul(cl(m('ROUND',div(sub(v,lo),gap)),0.,mx(sub(n,1.),0.)),gap)); dv=sub(v,c); rows=gi['Hole rows']; hh=mul(mx(sub(mul(wide(sw(arm,c,mul(c,sw(right,-1.,1.)))),.5),mul(gi['Hole size'],1.8)),0.),gt(rows,1.5)); g2=mx(div(mul(hh,2.),mx(sub(rows,1.),1.)),1e-6); dy=sub(y,sub(mul(cl(m('ROUND',div(add(y,hh),g2)),0.,sub(rows,1.)),g2,gt(rows,1.5)),hh)); hd=m('SQRT',add(mul(dv,dv),mul(dy,dy),1e-12)); hr=mul(gi['Hole size'],.5); on=mul(gt(n,.5),mid); hd=add(hd,mul(sub(1.,on),9.))
+    # a keyhole is a circle and a rounded slot. kd is the distance to its edge and kx, ky the way out, written as if it were a round hole
+    kR=mul(gi['Keyhole width'],.5); kw=mn(mul(gi['Slot width'],.5),mul(kR,.95)); kq=mul(kw,.35); kh=mul(sub(gi['Keyhole height'],kR),.5); ex_=sub(s,add(gi['Keyhole position'],mul(sub(b['U'],a['U']),.5))); sx_=add(ex_,kh)
+    kc_=m('SQRT',add(mul(ex_,ex_),mul(y,y),1e-12)); qa=sub(ab(sx_),sub(kh,kq)); qb=sub(ab(y),sub(kw,kq)); oa,ob=mx(qa,0.),mx(qb,0.); ol=m('SQRT',add(mul(oa,oa),mul(ob,ob),1e-14)); out_=gt(ol,1e-6); side=gt(qa,qb)
+    kb=sub(add(mul(out_,ol),mn(mx(qa,qb),0.)),kq); gx=mul(sw(out_,side,div(oa,ol)),m('SIGN',sx_)); gy=mul(sw(out_,sub(1.,side),div(ob,ol)),m('SIGN',y)); circ=less(sub(kc_,kR),kb)
+    kd=sw(circ,kb,sub(kc_,kR)); kx=sw(circ,gx,div(ex_,kc_)); ky=sw(circ,gy,div(y,kc_)); kv=mx(add(hr,kd),1e-5); key=mul(gi['Keyhole'],mid,less(kv,hd)); hd=sw(key,hd,kv); dv=sw(key,dv,mul(kx,kv)); dy=sw(key,dy,mul(ky,kv))
     set0=N('GeometryNodeSetPosition'); L(gr.outputs[0],set0.inputs['Geometry']); L(xyz(s,y,0.),set0.inputs['Position'])
-    cap=N('GeometryNodeCaptureAttribute',domain='POINT'); names=('s','y','hw','rl','hd','dv','dy','j'); [cap.capture_items.new('FLOAT',q) for q in names]; L(gr.outputs[0],cap.inputs[0]); [L(q,cap.inputs[k]) for k,q in zip(names,(s,y,hw,rl,hd,dv,dy,j))]; L(cap.outputs[0],set0.inputs['Geometry']); C=cap.outputs
+    cap=N('GeometryNodeCaptureAttribute',domain='POINT'); names=('s','y','hw','rl','hd','dv','dy','j','key'); [cap.capture_items.new('FLOAT',q) for q in names]; L(gr.outputs[0],cap.inputs[0]); [L(q,cap.inputs[k]) for k,q in zip(names,(s,y,hw,rl,hd,dv,dy,j,key))]; L(cap.outputs[0],set0.inputs['Geometry']); C=cap.outputs
     fc=N('GeometryNodeCaptureAttribute',domain='FACE'); [fc.capture_items.new('FLOAT',q) for q in('cell','v')]; L(set0.outputs[0],fc.inputs[0]); L(m('FLOOR',div(C['j'],cell)),fc.inputs['cell']); L(add(C['s'],half),fc.inputs['v']); mine=lambda q:eq(m('MODULO',q,2.),start)
     # a small hole can fall inside one large face, so always cut the face it lands on, or the four nearest at Standard for a rounder hole
     reach=pick(lvl,.501,.999,0.)
-    long=sw(ro,div(sub(Lt,mul(r,2.)),nrow),div(sub(body_,mul(r,2.)),mx(m('ROUND',div(body_,step)),2.))); wide_=sw(ro,div(mul(sub(C['hw'],C['rl']),2.),ncol),mul(div(sub(cw_,mul(rc,2.)),mc),div(C['hw'],mul(W,.5)))); inside=mul(less(C['hd'],mul(m('SQRT',add(mul(long,long),mul(wide_,wide_))),pick(lvl,1.,1.6,0.))),less(ab(C['dv']),mul(long,reach)),less(ab(C['dy']),mul(wide_,reach)))
+    long=sw(ro,div(sub(Lt,mul(r,2.)),nrow),div(sub(body_,mul(r,2.)),mx(m('ROUND',div(body_,step)),2.))); wide_=sw(ro,div(mul(sub(C['hw'],C['rl']),2.),ncol),mul(div(sub(cw_,mul(rc,2.)),mc),div(C['hw'],mul(W,.5)))); inside=mul(less(C['key'],.5),less(C['hd'],mul(m('SQRT',add(mul(long,long),mul(wide_,wide_))),pick(lvl,1.,1.6,0.))),less(ab(C['dv']),mul(long,reach)),less(ab(C['dy']),mul(wide_,reach)))
     dl=N('GeometryNodeDeleteGeometry',domain='FACE'); L(fc.outputs[0],dl.inputs[0]); L(gt(add(less(C['hd'],hr),inside,mul(ro,less(fc.outputs['v'],cut),sub(1.,mine(fc.outputs['cell'])))),.5),dl.inputs[1])
     # a little room between knuckles
     own=mn(m('FLOOR',div(add(C['j'],.001),cell)),sub(Kn,1.)); base=mine(own); own=sub(own,mul(less(sub(C['j'],mul(own,cell)),.5),sub(1.,base))); midc=mul(sub(add(own,.5),mul(Kn,.5)),cw_); rel=div(sub(C['y'],midc),mul(cw_,.5)); vC=add(C['s'],half)

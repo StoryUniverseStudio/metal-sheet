@@ -18,6 +18,7 @@ READY_MADE = [   # name, settings, levels
     ('Plate 300 x 200', dict(Length=0.3, Width=0.2, Thickness=0.003, Holes=4, Hole_rows=2, Hole_margin=0.015), ALL),
     ('Rounded plate 150 x 70', dict(Length=0.15, Width=0.07, End_1='Rounded', End_2='Rounded', Holes=2, Hole_margin=0.014), ALL),
     ('Tapered plate 200 x 80', dict(Length=0.2, Width=0.08, Taper=0.6, End_2='Rounded', Holes=4, Hole_margin=0.016), ALL),
+    ('Keyhole plate 100 x 90', dict(Length=0.1, Width=0.09, Holes=2, Hole_rows=2, Hole_margin=0.011, Keyhole=True), ALL),
     ('Blank sheet 600 x 300', dict(Length=0.6, Width=0.3, Holes=0), ALL),
 ]
 FILES = [(l, l, lambda n: True) for l in ALL]   # file suffix, level, which ready-made pieces
