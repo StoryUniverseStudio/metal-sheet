@@ -1,13 +1,20 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "metal-sheet",
   "title": "Metal sheet",
   "description": "One adjustable piece of flat metal for Blender.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-sheet",
+  "tags": [
+    "iron",
+    "metalwork",
+    "plate",
+    "sheet"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   }

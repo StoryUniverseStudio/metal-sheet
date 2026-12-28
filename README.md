@@ -114,6 +114,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.1:** adds asset.json, which lists the version and what this needs
 - **1.2.0:** adds a slot, called Opening. Existing sheets look the same
 - **1.1.0:** adds keyholes, and Oval and Shield ends
