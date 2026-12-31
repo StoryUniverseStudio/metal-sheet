@@ -13,7 +13,7 @@ One adjustable piece of flat metal for Blender. Use it as it is for plates and b
 ## Quick start
 
 1. **For an adjustable one,** open `Metal sheet.blend`, or append the **Metal sheet** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder **Metal** material with [Forged iron](https://github.com/StoryUniverseStudio/forged-iron), which is what the pictures here show, or with your own.
 
 The sheet lies flat with its underside at Z = 0. The origin is in the middle. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -48,7 +48,13 @@ The sheet lies flat with its underside at Z = 0. The origin is in the middle. Ma
 
 Keep holes at least their own width away from the edge of the sheet. A hole that touches the outline can leave a small tear.
 
-## Ready-made pieces
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "plate-160-x-110:Hero"
+```
 
 | Piece | Thickness | Holes |
 |---|---|---|
@@ -59,17 +65,17 @@ Keep holes at least their own width away from the edge of the sheet. A hole that
 | Keyhole plate 100 x 90 | 2 mm | 4, and a keyhole |
 | Blank sheet 600 x 300 | 2 mm | None |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero on the left, Standard in the middle, Background on the right, with no holes](images/detail-levels.jpg)
 
-| Level | File | Faces on Plate 160 x 110 |
-|---|---|---|
-| Hero | `Metal sheet - Hero.blend` | About 47,600 |
-| Standard | `Metal sheet - Standard.blend` | About 3,200 |
-| Background | `Metal sheet - Background.blend` | 30 |
+| Level | Faces on Plate 160 x 110 |
+||---|---|
+| Hero | About 47,600 |
+| Standard | About 3,200 |
+| Background | 30 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -78,13 +84,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - The UV map is called `UVMap`. One UV unit is 1 metre.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for rust pits.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -114,6 +116,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.3.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.2.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.1:** adds asset.json, which lists the version and what this needs
 - **1.2.0:** adds a slot, called Opening. Existing sheets look the same

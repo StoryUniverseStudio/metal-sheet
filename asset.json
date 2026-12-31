@@ -1,21 +1,275 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-sheet",
   "title": "Metal sheet",
   "description": "One adjustable piece of flat metal for Blender.",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-sheet",
-  "tags": [
-    "iron",
-    "metalwork",
-    "plate",
-    "sheet"
-  ],
+  "tags": ["iron", "metalwork", "plate", "sheet"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "plate-160-x-110",
+      "name": "Plate 160 x 110",
+      "offer": {"kind": "node_group", "name": "Metal sheet"},
+      "settings": {"Seed": 1, "Length": 0.16, "Width": 0.11, "Holes": 3, "Hole rows": 2}
+    },
+    {
+      "id": "plate-300-x-200",
+      "name": "Plate 300 x 200",
+      "offer": {"kind": "node_group", "name": "Metal sheet"},
+      "settings": {"Seed": 2, "Length": 0.3, "Width": 0.2, "Thickness": 0.003, "Holes": 4, "Hole rows": 2, "Hole margin": 0.015}
+    },
+    {
+      "id": "rounded-plate-150-x-70",
+      "name": "Rounded plate 150 x 70",
+      "offer": {"kind": "node_group", "name": "Metal sheet"},
+      "settings": {"Seed": 3, "Length": 0.15, "Width": 0.07, "End 1": "Rounded", "End 2": "Rounded", "Holes": 2, "Hole margin": 0.014}
+    },
+    {
+      "id": "tapered-plate-200-x-80",
+      "name": "Tapered plate 200 x 80",
+      "offer": {"kind": "node_group", "name": "Metal sheet"},
+      "settings": {"Seed": 4, "Length": 0.2, "Width": 0.08, "Taper": 0.6, "End 2": "Rounded", "Holes": 4, "Hole margin": 0.016}
+    },
+    {
+      "id": "keyhole-plate-100-x-90",
+      "name": "Keyhole plate 100 x 90",
+      "offer": {"kind": "node_group", "name": "Metal sheet"},
+      "settings": {"Seed": 5, "Length": 0.1, "Width": 0.09, "Holes": 2, "Hole rows": 2, "Hole margin": 0.011, "Keyhole": true}
+    },
+    {
+      "id": "blank-sheet-600-x-300",
+      "name": "Blank sheet 600 x 300",
+      "offer": {"kind": "node_group", "name": "Metal sheet"},
+      "settings": {"Seed": 6, "Length": 0.6, "Width": 0.3, "Holes": 0}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal sheet",
+        "kind": "node_group",
+        "file": "Metal sheet.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Roll length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -20.0,
+            "max": 20.0,
+            "description": "How much of End 1 will be curled, so its inside is left smooth"
+          },
+          {
+            "name": "Shift",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -20.0,
+            "max": 20.0,
+            "description": "Moves the middle, when the two sides differ"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.3, "min": 0.002, "max": 20.0},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.2, "min": 0.004, "max": 5.0},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.002, "min": 0.0003, "max": 0.05},
+          {
+            "name": "Edge radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0005,
+            "min": 0.0001,
+            "max": 0.01,
+            "description": "How rounded the edges are"
+          },
+          {"name": "End 1", "type": "choice", "default": "Square", "choices": ["Square", "Rounded", "Pointed", "Leaf", "Oval", "Shield"]},
+          {"name": "End 2", "type": "choice", "default": "Square", "choices": ["Square", "Rounded", "Pointed", "Leaf", "Oval", "Shield"]},
+          {
+            "name": "Tip length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.045,
+            "min": 0.002,
+            "max": 1.0,
+            "description": "For pointed and leaf ends"
+          },
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.9,
+            "description": "How much narrower it gets towards End 2"
+          },
+          {"name": "Holes", "type": "integer", "default": 0, "min": 0, "max": 200, "description": "Along the sheet"},
+          {"name": "Hole rows", "type": "integer", "default": 1, "min": 1, "max": 100, "description": "Side by side, across the sheet"},
+          {"name": "Hole size", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.2, "description": "Diameter"},
+          {
+            "name": "Hole margin",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.002,
+            "max": 1.0,
+            "description": "From an end or a fold to the first hole"
+          },
+          {
+            "name": "Tabs",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 50,
+            "description": "Cuts End 1 into this many strips and leaves out every second one. 0 for none"
+          },
+          {"name": "Tab length", "type": "number", "unit": "m", "default": 0.02, "min": 0.001, "max": 1.0},
+          {
+            "name": "Other half",
+            "type": "boolean",
+            "default": false,
+            "description": "Keeps the strips that the first half leaves out, so two sheets fit together"
+          },
+          {
+            "name": "Flap 1",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 5.0,
+            "description": "How much of End 1 is past the fold"
+          },
+          {
+            "name": "Fold 1",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 5.0,
+            "description": "Length used up by the bend itself"
+          },
+          {
+            "name": "Flap 2",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 5.0,
+            "description": "How much of End 2 is past the fold"
+          },
+          {
+            "name": "Fold 2",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 5.0,
+            "description": "Length used up by the bend itself"
+          },
+          {"name": "Holes per flap", "type": "integer", "default": 0, "min": 0, "max": 200},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different strap for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy edges and thickness, from being forged by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow, overlapping dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          },
+          {
+            "name": "Keyhole",
+            "type": "boolean",
+            "default": false,
+            "description": "Cuts a keyhole, with its slot pointing towards End 1. Not shown at Background"
+          },
+          {
+            "name": "Keyhole position",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -10.0,
+            "max": 10.0,
+            "description": "From the middle of the sheet to the middle of the round part, towards End 2"
+          },
+          {
+            "name": "Keyhole width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.011,
+            "min": 0.002,
+            "max": 0.2,
+            "description": "Of the round part"
+          },
+          {
+            "name": "Keyhole height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.026,
+            "min": 0.003,
+            "max": 0.5,
+            "description": "Top to bottom"
+          },
+          {"name": "Slot width", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.1},
+          {
+            "name": "Opening",
+            "type": "boolean",
+            "default": false,
+            "description": "Cuts a slot along the sheet, for a hasp or a latch. Not shown at Background"
+          },
+          {
+            "name": "Opening position",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -10.0,
+            "max": 10.0,
+            "description": "From the middle of the sheet to the middle of the slot, towards End 2"
+          },
+          {"name": "Opening length", "type": "number", "unit": "m", "default": 0.0245, "min": 0.003, "max": 5.0},
+          {"name": "Opening width", "type": "number", "unit": "m", "default": 0.0065, "min": 0.002, "max": 1.0}
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Metal sheet", "kind": "object", "file": "Metal sheet.blend"}
+    ]
   }
 }
